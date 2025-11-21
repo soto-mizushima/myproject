@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block contents %}
+
+<hr class="my-4">
+
+<h2>-新規投稿-</h2>
+
+<form method="post">
+    {% csrf_token %}
+    
+    {{ form.as_p }}
+
+    <button type="submit">投稿する</button>
+</form>
+<a href="{% url 'snsapp:index' %}">戻る</a>
+
+{% endblock %}

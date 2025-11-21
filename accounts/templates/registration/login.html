@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block contents %}
+
+<hr class="my-4">
+
+
+<h2>-ログイン-</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    {% if next %}
+        <input type="hidden" name="next" value="{{ next }}" />
+    {% endif %}
+
+    <button type="submit">ログイン</button>
+</form>
+
+<p>
+    アカウントをお持ちでないですか？
+    <a href="{% url 'signup' %}">今すぐサインアップ</a>
+</p>
+
+<p>
+    パスワードをお忘れですか？
+    <a href="{% url 'password_reset' %}">パスワードの変更</a>
+</p>
+
+{% endblock %}

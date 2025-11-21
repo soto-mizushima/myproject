@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block contents %}
+
+<hr class="my-4">
+
+
+<h2>サインアップ</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">登録する</button>
+</form>
+
+<p>
+    既にアカウントをお持ちですか？
+    <a href="{% url 'login' %}">こちらからログイン</a>
+</p>
+
+{% endblock %}
